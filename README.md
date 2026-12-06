@@ -1,70 +1,60 @@
-# Getting Started with Create React App
+# Domovoy
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Domovoy is the frontend foundation for a multi-tenant residential property and homeowners association management platform. The backend is developed separately; this repository does not define API endpoints or payloads.
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+- Node.js 22.12 or newer
+- Corepack and Yarn 1.22.22
 
-### `npm start`
+## Development
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+corepack yarn install
+cp .env.example .env.local
+corepack yarn dev
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+On PowerShell, use `Copy-Item .env.example .env.local` for the environment-file step. The `packageManager` field pins the Yarn version Corepack should use.
 
-### `npm test`
+## Commands
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Command                      | Purpose                                      |
+| ---------------------------- | -------------------------------------------- |
+| `corepack yarn dev`          | Start the Vite development server            |
+| `corepack yarn build`        | Type-check and create a production bundle    |
+| `corepack yarn preview`      | Serve the production bundle locally          |
+| `corepack yarn lint`         | Run ESLint                                   |
+| `corepack yarn format`       | Format supported project files with Prettier |
+| `corepack yarn format:check` | Check formatting without writing changes     |
+| `corepack yarn typecheck`    | Run strict TypeScript checks                 |
+| `corepack yarn test`         | Run the Vitest suite once                    |
+| `corepack yarn test:watch`   | Run Vitest in watch mode                     |
 
-### `npm run build`
+## Architecture
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The app uses a lightweight Feature-Sliced Design structure:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```text
+src/
+  app/        application providers, router, layouts, store, theme
+  pages/      lazy-loaded route screens
+  widgets/    composed application shell and navigation
+  features/   user actions and workflows
+  entities/   domain concepts and client-owned state
+  shared/     API base, reusable UI, configuration, test utilities
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Redux Toolkit owns client state. RTK Query provides the base for server state and should own fetched data; do not mirror it in slices. Redux hooks are typed in the app layer. `shared/api/baseApi.ts` reads `VITE_API_BASE_URL` and intentionally has no endpoints until backend contracts are available.
 
-### `npm run eject`
+Routes are split into public authentication and protected application areas. Protected routes currently have an unauthenticated foundation and redirect to Login. Replace the session placeholder with the backend's agreed authentication integration before enabling production sign-in. Pages are lazy-loaded.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The MUI theme is centralized and supports light and dark modes. Tenant context is represented as an optional client context only. The backend must establish and enforce tenant authorization; do not add tenant headers or infer a tenant contract in this frontend foundation.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Environment
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Copy `.env.example` to `.env.local` and set `VITE_API_BASE_URL` when the backend origin is known. Vite only exposes variables prefixed with `VITE_` to client code. Do not place secrets in frontend environment files.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Stack
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Vite, React, strict TypeScript, Redux Toolkit, RTK Query, React Router, MUI, React Hook Form, Zod, ESLint, Prettier, and Vitest. Dependency versions are pinned by the package manifest and lockfile.

@@ -1,14 +1,17 @@
 import SettingsRounded from '@mui/icons-material/SettingsRounded';
+import { useTranslation } from 'react-i18next';
 
 import { PlaceholderPage } from '@/pages/shared/PlaceholderPage';
 
 export function SettingsPage() {
+  const { t } = useTranslation(['settings', 'common']);
   return (
     <PlaceholderPage
-      title="Settings"
-      description="Manage your profile and community workspace preferences."
+      title={t('common:sections.settings')}
+      description={t('settings:description')}
+      readyTitle={t('settings:readyTitle')}
       icon={SettingsRounded}
-      detail="Workspace settings will be configured after the identity and tenant contracts are known."
+      detail={t('settings:detail')}
     />
   );
 }

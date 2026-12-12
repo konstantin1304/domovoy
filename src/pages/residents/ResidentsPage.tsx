@@ -1,14 +1,17 @@
 import Groups2Rounded from '@mui/icons-material/Groups2Rounded';
+import { useTranslation } from 'react-i18next';
 
 import { PlaceholderPage } from '@/pages/shared/PlaceholderPage';
 
 export function ResidentsPage() {
+  const { t } = useTranslation(['residents', 'common']);
   return (
     <PlaceholderPage
-      title="Residents"
-      description="The people who make your community feel like home."
+      title={t('common:sections.residents')}
+      description={t('residents:description')}
+      readyTitle={t('residents:readyTitle')}
       icon={Groups2Rounded}
-      detail="Resident records will appear here after the backend is connected."
+      detail={t('residents:detail')}
     />
   );
 }

@@ -24,6 +24,15 @@
 - Lazy-load application pages and keep loading/error boundaries close to routes.
 - Keep forms schema-validated with Zod and React Hook Form when they are introduced.
 
+## Internationalization
+
+- All user-facing text must use translation keys.
+- Every new feature must include translations for Russian (`ru`), Ukrainian (`uk`), and English (`en`).
+- Translation keys must be semantic and organized by functional namespace.
+- Maintain identical translation key structures across all supported languages.
+- Avoid duplicated translations and unnecessary abstractions.
+- Never introduce hardcoded user-facing strings.
+
 ## Quality
 
 - Add focused Vitest tests for business logic and user-visible behavior.

@@ -6,6 +6,7 @@ import {
   DashboardRounded,
   ExpandMoreRounded,
   Groups2Rounded,
+  LogoutRounded,
   LightModeRounded,
   MenuRounded,
   NotificationsNoneRounded,
@@ -14,34 +15,41 @@ import {
   WaterDropRounded,
 } from '@mui/icons-material';
 import { Avatar, Box, Drawer, IconButton, Tooltip, useMediaQuery, useTheme } from '@mui/material';
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import { useColorMode } from '@/app/providers/ColorModeContext';
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
+import { clearSession } from '@/entities/session/model/sessionSlice';
+import { clearPersistedMockSession } from '@/entities/session/model/mockSessionStorage';
+import { isMockAuthEnabled } from '@/shared/config/mockAuth';
+import { LanguageSwitcher } from '@/shared/ui/language-switcher/LanguageSwitcher';
 
 const navigationItems = [
-  { label: 'Overview', href: '/dashboard', icon: DashboardRounded },
-  { label: 'Properties', href: '/properties', icon: ApartmentRounded },
-  { label: 'Residents', href: '/residents', icon: Groups2Rounded },
-  { label: 'Meter readings', href: '/meter-readings', icon: WaterDropRounded },
-  { label: 'Payments', href: '/payments', icon: PaymentsRounded },
-  { label: 'Settings', href: '/settings', icon: SettingsRounded },
-];
+  { label: 'overview', href: '/dashboard', icon: DashboardRounded },
+  { label: 'properties', href: '/properties', icon: ApartmentRounded },
+  { label: 'residents', href: '/residents', icon: Groups2Rounded },
+  { label: 'meterReadings', href: '/meter-readings', icon: WaterDropRounded },
+  { label: 'payments', href: '/payments', icon: PaymentsRounded },
+  { label: 'settings', href: '/settings', icon: SettingsRounded },
+] as const;
 
-function SidebarContents() {
+function SidebarContents({ tenantName, userEmail }: { tenantName: string; userEmail?: string }) {
+  const { t } = useTranslation('common');
   return (
     <>
       <Box className="app-sidebar__brand">
-        <a className="brand-mark" href="/dashboard" aria-label="Domovoy dashboard">
+        <a className="brand-mark" href="/dashboard" aria-label={t('brand.dashboard')}>
           <span className="brand-mark__symbol">d</span>
           <span>domovoy</span>
         </a>
       </Box>
-      <Box className="app-sidebar__label">Workspace</Box>
-      <Box component="nav" className="app-sidebar__nav" aria-label="Main navigation">
+      <Box className="app-sidebar__label">{t('workspace.title')}</Box>
+      <Box component="nav" className="app-sidebar__nav" aria-label={t('navigation.main')}>
         {navigationItems.map(({ label, href, icon: Icon }) => (
           <NavLink key={href} to={href}>
             <Icon sx={{ fontSize: 19 }} />
-            <span>{label}</span>
+            <span>{t(`sections.${label}`)}</span>
           </NavLink>
         ))}
       </Box>
@@ -50,8 +58,8 @@ function SidebarContents() {
           <ApartmentRounded sx={{ fontSize: 18 }} />
         </Box>
         <Box className="app-sidebar__tenant-copy">
-          <strong>Community workspace</strong>
-          <span>Choose a property</span>
+          <strong>{tenantName}</strong>
+          <span>{userEmail ?? t('workspace.chooseProperty')}</span>
         </Box>
         <ExpandMoreRounded sx={{ color: 'text.secondary', fontSize: 17 }} />
       </Box>
@@ -64,6 +72,20 @@ export function AppLayout() {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up('lg'));
   const { mode, toggleColorMode } = useColorMode();
+  const { t } = useTranslation(['common', 'navigation']);
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const mockSession = useAppSelector((state) => state.session.mockSession);
+  const tenantName =
+    mockSession?.tenant.id === 'mock-tenant'
+      ? t('workspace.demoTenant')
+      : (mockSession?.tenant.name ?? t('workspace.defaultName'));
+
+  function handleLogout() {
+    clearPersistedMockSession();
+    dispatch(clearSession());
+    navigate('/login', { replace: true });
+  }
 
   return (
     <Box className="app-shell">
@@ -73,7 +95,7 @@ export function AppLayout() {
           className="app-sidebar"
           sx={{ borderColor: 'divider', bgcolor: 'background.paper' }}
         >
-          <SidebarContents />
+          <SidebarContents tenantName={tenantName} userEmail={mockSession?.user.email} />
         </Box>
       ) : (
         <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)}>
@@ -81,7 +103,7 @@ export function AppLayout() {
             className="app-sidebar"
             sx={{ height: '100%', borderColor: 'divider', bgcolor: 'background.paper' }}
           >
-            <SidebarContents />
+            <SidebarContents tenantName={tenantName} userEmail={mockSession?.user.email} />
           </Box>
         </Drawer>
       )}
@@ -93,21 +115,33 @@ export function AppLayout() {
         >
           <Box className="app-topbar__left">
             {!isDesktop && (
-              <IconButton onClick={() => setMobileOpen(true)} aria-label="Open navigation">
+              <IconButton onClick={() => setMobileOpen(true)} aria-label={t('navigation.open')}>
                 <MenuRounded />
               </IconButton>
             )}
-            <span className="app-topbar__greeting">Your community, at a glance</span>
+            <span className="app-topbar__greeting">{t('navigation:greeting')}</span>
           </Box>
           <Box className="app-topbar__right">
-            <Tooltip title={`Switch to ${mode === 'light' ? 'dark' : 'light'} mode`}>
-              <IconButton onClick={toggleColorMode} aria-label="Toggle color mode" size="small">
+            <LanguageSwitcher />
+            <Tooltip
+              title={t('theme.switchTo', {
+                mode: t(`theme.${mode === 'light' ? 'dark' : 'light'}`),
+              })}
+            >
+              <IconButton onClick={toggleColorMode} aria-label={t('theme.toggle')} size="small">
                 {mode === 'light' ? <DarkModeRounded /> : <LightModeRounded />}
               </IconButton>
             </Tooltip>
-            <IconButton aria-label="Notifications" size="small">
+            <IconButton aria-label={t('actions.notifications')} size="small">
               <NotificationsNoneRounded />
             </IconButton>
+            {isMockAuthEnabled() && mockSession && (
+              <Tooltip title={t('actions.signOutMock')}>
+                <IconButton onClick={handleLogout} aria-label={t('actions.signOut')} size="small">
+                  <LogoutRounded />
+                </IconButton>
+              </Tooltip>
+            )}
             <Avatar
               sx={{
                 width: 32,
@@ -118,7 +152,7 @@ export function AppLayout() {
                 fontWeight: 700,
               }}
             >
-              DM
+              {mockSession?.user.displayName.slice(0, 2).toUpperCase() ?? 'DM'}
             </Avatar>
           </Box>
         </Box>

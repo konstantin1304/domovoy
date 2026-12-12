@@ -1,8 +1,10 @@
 import { z } from 'zod';
 
-export const loginSchema = z.object({
-  email: z.email('Enter a valid email address.'),
-  password: z.string().min(8, 'Use at least 8 characters.'),
-});
+export function createLoginSchema(messages: { email: string; password: string }) {
+  return z.object({
+    email: z.email(messages.email),
+    password: z.string().min(8, messages.password),
+  });
+}
 
-export type LoginFormValues = z.infer<typeof loginSchema>;
+export type LoginFormValues = z.infer<ReturnType<typeof createLoginSchema>>;

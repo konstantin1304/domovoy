@@ -1,14 +1,17 @@
 import PaymentsRounded from '@mui/icons-material/PaymentsRounded';
+import { useTranslation } from 'react-i18next';
 
 import { PlaceholderPage } from '@/pages/shared/PlaceholderPage';
 
 export function PaymentsPage() {
+  const { t } = useTranslation(['payments', 'common']);
   return (
     <PlaceholderPage
-      title="Payments"
-      description="A simple overview of community fees and payment activity."
+      title={t('common:sections.payments')}
+      description={t('payments:description')}
+      readyTitle={t('payments:readyTitle')}
       icon={PaymentsRounded}
-      detail="Payment data and workflows will connect to the backend once its contract is defined."
+      detail={t('payments:detail')}
     />
   );
 }

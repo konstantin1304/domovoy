@@ -1,14 +1,17 @@
 import ApartmentRounded from '@mui/icons-material/ApartmentRounded';
+import { useTranslation } from 'react-i18next';
 
 import { PlaceholderPage } from '@/pages/shared/PlaceholderPage';
 
 export function PropertiesPage() {
+  const { t } = useTranslation(['properties', 'common']);
   return (
     <PlaceholderPage
-      title="Properties"
-      description="A clear view of the buildings and communities you look after."
+      title={t('common:sections.properties')}
+      description={t('properties:description')}
+      readyTitle={t('properties:readyTitle')}
       icon={ApartmentRounded}
-      detail="Property records will appear here after the backend is connected."
+      detail={t('properties:detail')}
     />
   );
 }

@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "name": "Domovoy",
+    "home": "На головну Domovoy",
+    "dashboard": "Панель керування Domovoy"
+  },
+  "document": {
+    "title": "Domovoy — керування житловими спільнотами",
+    "description": "Керуйте будинками, мешканцями та справами спільноти в одному місці."
+  },
+  "sections": {
+    "overview": "Огляд",
+    "properties": "Об’єкти",
+    "residents": "Мешканці",
+    "meterReadings": "Показання лічильників",
+    "payments": "Платежі",
+    "settings": "Налаштування"
+  },
+  "language": {
+    "label": "Мова інтерфейсу",
+    "names": {
+      "ru": "Русский",
+      "uk": "Українська",
+      "en": "English"
+    }
+  },
+  "theme": {
+    "light": "світлий",
+    "dark": "темний",
+    "switchTo": "Перемкнути на {{mode}} режим",
+    "toggle": "Перемкнути колірну тему"
+  },
+  "actions": {
+    "signOut": "Вийти",
+    "notifications": "Сповіщення",
+    "signOutMock": "Вийти з демонстраційного сеансу"
+  },
+  "workspace": {
+    "title": "Робочий простір",
+    "defaultName": "Спільнота",
+    "chooseProperty": "Виберіть об’єкт",
+    "demoTenant": "Демо-спільнота"
+  },
+  "status": {
+    "waitingForBackend": "Очікує на підключення сервера",
+    "loadingPage": "Завантаження сторінки"
+  },
+  "navigation": {
+    "main": "Основна навігація",
+    "open": "Відкрити навігацію"
+  }
+}

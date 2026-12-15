@@ -1,0 +1,20 @@
+{
+  "eyebrow": "YOUR COMMUNITY",
+  "title": "Welcome to Domovoy",
+  "description": "Your home for the everyday details of community living.",
+  "setupBadge": "Workspace setup",
+  "metricsHint": "Connect your workspace to see updates",
+  "activity": {
+    "title": "Community activity",
+    "description": "The latest updates from your properties",
+    "emptyTitle": "Your activity will live here",
+    "emptyDescription": "Once your workspace is connected, you’ll see the updates that matter to your community.",
+    "action": "Explore"
+  },
+  "gettingStarted": {
+    "title": "Getting started",
+    "description": "A few steps to make Domovoy yours",
+    "emptyTitle": "Set up your first property",
+    "emptyDescription": "Property details, residents, and services will come together here."
+  }
+}

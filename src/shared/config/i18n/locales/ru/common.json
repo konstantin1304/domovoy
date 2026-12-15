@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "name": "Domovoy",
+    "home": "На главную Domovoy",
+    "dashboard": "Панель управления Domovoy"
+  },
+  "document": {
+    "title": "Domovoy — управление жилыми сообществами",
+    "description": "Управляйте домами, жильцами и делами сообщества в одном месте."
+  },
+  "sections": {
+    "overview": "Обзор",
+    "properties": "Объекты",
+    "residents": "Жильцы",
+    "meterReadings": "Показания счётчиков",
+    "payments": "Платежи",
+    "settings": "Настройки"
+  },
+  "language": {
+    "label": "Язык интерфейса",
+    "names": {
+      "ru": "Русский",
+      "uk": "Українська",
+      "en": "English"
+    }
+  },
+  "theme": {
+    "light": "светлый",
+    "dark": "тёмный",
+    "switchTo": "Переключить на {{mode}} режим",
+    "toggle": "Переключить цветовую тему"
+  },
+  "actions": {
+    "signOut": "Выйти",
+    "notifications": "Уведомления",
+    "signOutMock": "Выйти из демонстрационной сессии"
+  },
+  "workspace": {
+    "title": "Рабочая область",
+    "defaultName": "Сообщество",
+    "chooseProperty": "Выберите объект",
+    "demoTenant": "Демо-сообщество"
+  },
+  "status": {
+    "waitingForBackend": "Ожидает подключения сервера",
+    "loadingPage": "Загрузка страницы"
+  },
+  "navigation": {
+    "main": "Основная навигация",
+    "open": "Открыть навигацию"
+  }
+}

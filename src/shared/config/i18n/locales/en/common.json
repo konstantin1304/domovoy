@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "name": "Domovoy",
+    "home": "Domovoy home",
+    "dashboard": "Domovoy dashboard"
+  },
+  "document": {
+    "title": "Domovoy — residential community management",
+    "description": "Manage homes, residents, and community matters in one place."
+  },
+  "sections": {
+    "overview": "Overview",
+    "properties": "Properties",
+    "residents": "Residents",
+    "meterReadings": "Meter readings",
+    "payments": "Payments",
+    "settings": "Settings"
+  },
+  "language": {
+    "label": "Interface language",
+    "names": {
+      "ru": "Русский",
+      "uk": "Українська",
+      "en": "English"
+    }
+  },
+  "theme": {
+    "light": "light",
+    "dark": "dark",
+    "switchTo": "Switch to {{mode}} mode",
+    "toggle": "Toggle color mode"
+  },
+  "actions": {
+    "signOut": "Sign out",
+    "notifications": "Notifications",
+    "signOutMock": "Sign out of the mock session"
+  },
+  "workspace": {
+    "title": "Workspace",
+    "defaultName": "Community workspace",
+    "chooseProperty": "Choose a property",
+    "demoTenant": "Demo community"
+  },
+  "status": {
+    "waitingForBackend": "Waiting for backend connection",
+    "loadingPage": "Loading page"
+  },
+  "navigation": {
+    "main": "Main navigation",
+    "open": "Open navigation"
+  }
+}

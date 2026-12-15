@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter, createHashRouter, Navigate } from 'react-router';
 
 import { AuthLayout } from '@/app/layouts/AuthLayout';
 import { ProtectedRoute } from '@/app/router/ProtectedRoute';
@@ -36,7 +36,9 @@ function lazyPage(page: ReactNode) {
   return <Suspense fallback={<RouteLoading />}>{page}</Suspense>;
 }
 
-export const router = createBrowserRouter([
+const createRouter = import.meta.env.MODE === 'github-pages' ? createHashRouter : createBrowserRouter;
+
+export const router = createRouter([
   {
     path: '/login',
     element: <AuthLayout>{lazyPage(<LoginPage />)}</AuthLayout>,
